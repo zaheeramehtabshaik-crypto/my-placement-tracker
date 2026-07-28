@@ -1,0 +1,641 @@
+/* ==========================================
+   MY PLACEMENT TRACKER
+   FINAL DESIGN
+========================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f7;
+    color: #222;
+    padding: 20px;
+}
+
+.container {
+    max-width: 760px;
+    margin: auto;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+header {
+    text-align: center;
+    margin: 20px 0 25px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #666;
+}
+
+
+/* ==========================================
+   DATE
+========================================== */
+
+.date-box {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.date-box h2 {
+    margin-bottom: 5px;
+}
+
+.date-box p {
+    color: #777;
+}
+
+
+/* ==========================================
+   CARDS
+========================================== */
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.card h2 {
+    margin-bottom: 18px;
+}
+
+
+/* ==========================================
+   CURRENT PHASE
+========================================== */
+
+.phase-card {
+    text-align: center;
+}
+
+.small-title {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #777;
+    margin-bottom: 8px;
+}
+
+.phase-card h2 {
+    margin-bottom: 8px;
+}
+
+.phase-card p:last-child {
+    color: #666;
+}
+
+
+/* ==========================================
+   TODAY'S TASKS
+========================================== */
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #f7f7f8;
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 13px;
+}
+
+.task input {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.task div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.task label {
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.task small {
+    color: #777;
+}
+
+.task-category {
+    font-size: 11px;
+    font-weight: bold;
+    color: #777;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   SAVE BUTTON
+========================================== */
+
+button {
+    width: 100%;
+    border: none;
+    background: #222;
+    color: white;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.88;
+}
+
+.save-note {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   PROGRESS BARS
+========================================== */
+
+.progress-container {
+    width: 100%;
+    height: 25px;
+    background: #e2e2e2;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0 15px;
+}
+
+.progress-container.large {
+    height: 30px;
+}
+
+#todayProgressBar,
+#readinessBar {
+    width: 0;
+    height: 100%;
+    background: #4caf50;
+    transition: width 0.5s ease;
+}
+
+.center {
+    text-align: center;
+}
+
+.motivation {
+    margin-top: 10px;
+}
+
+.muted {
+    color: #777;
+}
+
+
+/* ==========================================
+   STATISTICS
+========================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.mini-card {
+    background: white;
+    padding: 20px 10px;
+    text-align: center;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.mini-card span {
+    font-size: 25px;
+}
+
+.mini-card h2 {
+    margin: 8px 0 4px;
+    font-size: 27px;
+}
+
+.mini-card p {
+    font-size: 13px;
+    color: #666;
+}
+
+
+/* ==========================================
+   SUBJECT PROGRESS
+========================================== */
+
+.subject {
+    margin-bottom: 20px;
+}
+
+.subject:last-child {
+    margin-bottom: 0;
+}
+
+.subject-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.small-progress {
+    height: 12px;
+    background: #e4e4e4;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.small-progress div {
+    height: 100%;
+    width: 0;
+    background: #4caf50;
+    transition: width 0.5s ease;
+}
+
+
+/* ==========================================
+   TECHNICAL ROADMAP
+========================================== */
+
+.section-heading {
+    margin-bottom: 10px;
+}
+
+.section-heading h2 {
+    margin-bottom: 5px;
+}
+
+
+/* Each roadmap phase */
+
+.roadmap-phase {
+    border: 1px solid #eeeeee;
+    border-radius: 13px;
+    margin: 12px 0;
+    overflow: hidden;
+}
+
+
+/* Clickable heading */
+
+.roadmap-header {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    cursor: pointer;
+    background: #ffffff;
+    transition: background 0.2s;
+}
+
+.roadmap-header:hover {
+    background: #f8f8f8;
+}
+
+
+/* Current phase */
+
+.current-roadmap .roadmap-header {
+    background: #f4f8ff;
+}
+
+
+/* Phase icon */
+
+.roadmap-icon {
+    width: 40px;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+
+/* Phase information */
+
+.roadmap-info {
+    flex: 1;
+}
+
+.roadmap-info strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.roadmap-info small {
+    color: #777;
+}
+
+
+/* Right side status */
+
+.roadmap-status {
+    font-size: 18px;
+    margin-left: 8px;
+}
+
+
+/* Arrow */
+
+.roadmap-arrow {
+    margin-left: 10px;
+    font-size: 14px;
+    transition: transform 0.3s ease;
+}
+
+
+/* Rotate arrow when opened */
+
+.roadmap-phase.open .roadmap-arrow {
+    transform: rotate(180deg);
+}
+
+
+/* ==========================================
+   ROADMAP TOPICS / SYLLABUS
+========================================== */
+
+.roadmap-topics {
+    display: none;
+    padding: 5px 16px 16px 16px;
+    background: #fafafa;
+    border-top: 1px solid #eeeeee;
+}
+
+.roadmap-phase.open .roadmap-topics {
+    display: block;
+}
+
+
+/* Individual topic */
+
+.topic-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 5px;
+    border-bottom: 1px solid #eeeeee;
+    line-height: 1.4;
+}
+
+.topic-item:last-child {
+    border-bottom: none;
+}
+
+
+/* Topic status icon */
+
+.topic-status {
+    width: 25px;
+    flex-shrink: 0;
+}
+
+
+/* Completed topic */
+
+.topic-completed {
+    color: #555;
+}
+
+
+/* Current topic */
+
+.topic-current {
+    font-weight: bold;
+    background: #eef5ff;
+    border-radius: 8px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+
+/* Locked / upcoming */
+
+.topic-locked {
+    color: #888;
+}
+
+
+/* ==========================================
+   APTITUDE + COMMUNICATION SYLLABUS
+========================================== */
+
+.syllabus-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.syllabus-header h2 {
+    margin-bottom: 5px;
+}
+
+.syllabus-header .arrow {
+    font-size: 15px;
+    transition: transform 0.3s ease;
+    margin-left: 15px;
+}
+
+
+/* Arrow opened */
+
+.syllabus-header.open .arrow {
+    transform: rotate(180deg);
+}
+
+
+/* Hidden initially */
+
+.general-syllabus {
+    display: none;
+    margin-top: 18px;
+    border-top: 1px solid #eeeeee;
+    padding-top: 8px;
+}
+
+
+/* Show when open */
+
+.general-syllabus.show {
+    display: block;
+}
+
+
+/* Aptitude / communication topic */
+
+.general-topic {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 11px 5px;
+    border-bottom: 1px solid #eeeeee;
+    line-height: 1.4;
+}
+
+.general-topic:last-child {
+    border-bottom: none;
+}
+
+.general-topic-status {
+    width: 25px;
+    flex-shrink: 0;
+}
+
+.general-current {
+    background: #eef5ff;
+    font-weight: bold;
+    border-radius: 8px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.general-completed {
+    color: #555;
+}
+
+.general-locked {
+    color: #888;
+}
+
+
+/* ==========================================
+   HISTORY
+========================================== */
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 5px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-date {
+    font-weight: bold;
+}
+
+.history-topics {
+    color: #777;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.history-score {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   MOTIVATIONAL QUOTE
+========================================== */
+
+.quote {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================
+   MOBILE DESIGN
+========================================== */
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    header {
+        margin-top: 15px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .task {
+        padding: 14px;
+    }
+
+    .task label {
+        font-size: 15px;
+    }
+
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .mini-card {
+        padding: 17px 8px;
+    }
+
+    .mini-card h2 {
+        font-size: 24px;
+    }
+
+    .roadmap-header {
+        padding: 14px 10px;
+    }
+
+    .roadmap-icon {
+        width: 34px;
+    }
+
+    .roadmap-topics {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .topic-item,
+    .general-topic {
+        font-size: 14px;
+    }
+
+    .syllabus-header h2 {
+        font-size: 18px;
+    }
+
+}

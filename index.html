@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Placement Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <h1>🎯 My Placement Tracker</h1>
+
+        <p>
+            Small progress every day = Big results 🚀
+        </p>
+    </header>
+
+
+    <!-- DATE -->
+    <div class="date-box">
+
+        <h2 id="todayDate"></h2>
+
+        <p id="roadmapDay"></p>
+
+    </div>
+
+
+    <!-- CURRENT PHASE -->
+    <div class="card phase-card">
+
+        <p class="small-title">
+            CURRENT TECHNICAL PHASE
+        </p>
+
+        <h2 id="currentPhase">
+            🐍 Python Fundamentals
+        </h2>
+
+        <p id="phaseDescription">
+            Build a strong programming foundation
+        </p>
+
+    </div>
+
+
+    <!-- TODAY'S TASKS -->
+    <div class="card">
+
+        <h2>
+            📚 Today's Placement Plan
+        </h2>
+
+
+        <!-- TECHNICAL -->
+        <div class="task">
+
+            <input
+                type="checkbox"
+                id="technical"
+            >
+
+            <div>
+
+                <span class="task-category">
+                    💻 TECHNICAL
+                </span>
+
+                <label
+                    id="technicalTopic"
+                    for="technical">
+                </label>
+
+                <small>
+                    6:30 PM – 7:30 PM
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- APTITUDE -->
+        <div class="task">
+
+            <input
+                type="checkbox"
+                id="aptitude"
+            >
+
+            <div>
+
+                <span class="task-category">
+                    🧠 APTITUDE / REASONING
+                </span>
+
+                <label
+                    id="aptitudeTopic"
+                    for="aptitude">
+                </label>
+
+                <small>
+                    7:45 PM – 8:15 PM
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMMUNICATION -->
+        <div class="task">
+
+            <input
+                type="checkbox"
+                id="communication"
+            >
+
+            <div>
+
+                <span class="task-category">
+                    🗣️ COMMUNICATION
+                </span>
+
+                <label
+                    id="communicationTopic"
+                    for="communication">
+                </label>
+
+                <small>
+                    8:15 PM – 8:45 PM
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <button
+            id="saveButton"
+            onclick="saveProgress()">
+
+            Save Today's Progress
+
+        </button>
+
+        <p class="save-note">
+            Complete a topic to unlock the next one.
+        </p>
+
+    </div>
+
+
+    <!-- TODAY PROGRESS -->
+    <div class="card">
+
+        <h2>
+            📊 Today's Progress
+        </h2>
+
+        <div class="progress-container">
+
+            <div id="todayProgressBar"></div>
+
+        </div>
+
+        <h2
+            class="center"
+            id="todayPercentage">
+
+            0% Completed
+
+        </h2>
+
+        <p
+            class="center motivation"
+            id="motivation">
+
+            Start with just one task 🌱
+
+        </p>
+
+    </div>
+
+
+    <!-- STATS -->
+    <div class="stats-grid">
+
+
+        <div class="mini-card">
+
+            <span>🔥</span>
+
+            <h2 id="currentStreak">
+                0
+            </h2>
+
+            <p>
+                Current Streak
+            </p>
+
+        </div>
+
+
+        <div class="mini-card">
+
+            <span>🏆</span>
+
+            <h2 id="bestStreak">
+                0
+            </h2>
+
+            <p>
+                Best Streak
+            </p>
+
+        </div>
+
+
+        <div class="mini-card">
+
+            <span>📚</span>
+
+            <h2 id="daysStudied">
+                0
+            </h2>
+
+            <p>
+                Days Studied
+            </p>
+
+        </div>
+
+
+        <div class="mini-card">
+
+            <span>✅</span>
+
+            <h2 id="tasksCompleted">
+                0
+            </h2>
+
+            <p>
+                Tasks Completed
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- PLACEMENT JOURNEY -->
+    <div class="card">
+
+        <h2>
+            🎯 Placement Journey Progress
+        </h2>
+
+        <div class="progress-container large">
+
+            <div id="readinessBar"></div>
+
+        </div>
+
+        <h2
+            class="center"
+            id="readinessPercentage">
+
+            0%
+
+        </h2>
+
+        <p class="center muted">
+            Based on your actually completed roadmap topics
+        </p>
+
+    </div>
+
+
+    <!-- SUBJECT PROGRESS -->
+    <div class="card">
+
+        <h2>
+            📈 My Progress
+        </h2>
+
+
+        <!-- TECHNICAL -->
+        <div class="subject">
+
+            <div class="subject-heading">
+
+                <span>
+                    💻 Technical
+                </span>
+
+                <span id="technicalPercent">
+                    0%
+                </span>
+
+            </div>
+
+            <div class="small-progress">
+
+                <div id="technicalBar"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- APTITUDE -->
+        <div class="subject">
+
+            <div class="subject-heading">
+
+                <span>
+                    🧠 Aptitude & Reasoning
+                </span>
+
+                <span id="aptitudePercent">
+                    0%
+                </span>
+
+            </div>
+
+            <div class="small-progress">
+
+                <div id="aptitudeBar"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMMUNICATION -->
+        <div class="subject">
+
+            <div class="subject-heading">
+
+                <span>
+                    🗣️ Communication
+                </span>
+
+                <span id="communicationPercent">
+                    0%
+                </span>
+
+            </div>
+
+            <div class="small-progress">
+
+                <div id="communicationBar"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TECHNICAL ROADMAP -->
+    <div class="card">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+                    🗺️ Technical Roadmap
+                </h2>
+
+                <p class="muted">
+                    Tap a section to view its complete syllabus.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div id="roadmapList"></div>
+
+    </div>
+
+
+    <!-- APTITUDE SYLLABUS -->
+    <div class="card">
+
+        <div
+            class="syllabus-header"
+            onclick="toggleGeneralSyllabus('aptitudeSyllabus', this)">
+
+            <div>
+
+                <h2>
+                    🧠 Aptitude & Reasoning Syllabus
+                </h2>
+
+                <p class="muted">
+                    View all placement aptitude and reasoning topics
+                </p>
+
+            </div>
+
+            <span class="arrow">
+                ▼
+            </span>
+
+        </div>
+
+
+        <div
+            id="aptitudeSyllabus"
+            class="general-syllabus">
+
+        </div>
+
+    </div>
+
+
+    <!-- COMMUNICATION SYLLABUS -->
+    <div class="card">
+
+        <div
+            class="syllabus-header"
+            onclick="toggleGeneralSyllabus('communicationSyllabus', this)">
+
+            <div>
+
+                <h2>
+                    🗣️ Communication & Soft Skills
+                </h2>
+
+                <p class="muted">
+                    View your complete communication roadmap
+                </p>
+
+            </div>
+
+            <span class="arrow">
+                ▼
+            </span>
+
+        </div>
+
+
+        <div
+            id="communicationSyllabus"
+            class="general-syllabus">
+
+        </div>
+
+    </div>
+
+
+    <!-- HISTORY -->
+    <div class="card">
+
+        <h2>
+            📅 Recent Study History
+        </h2>
+
+        <div id="history">
+
+            <p class="muted">
+                Your study history will appear here.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- MOTIVATION -->
+    <div class="quote">
+
+        <p>
+            “You don't need to finish everything today.
+            You only need to move forward today.” ❤️
+        </p>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
